@@ -7,8 +7,8 @@ A small Python tool that grades stock items (SKUs) A, B or C by how much they co
 1. Reads sales data from an Excel file
 2. Stops with a clear message if any needed cells are blank
 3. Adds up the value of each SKU (quantity x unit cost, or units sold if no cost is given)
-4. Sorts SKUs from highest to lowest value and works out the running share of the total
-5. Grades each SKU by its running share of the total
+4. Sorts SKUs from highest to lowest value and works out the cumulative total
+5. Grades each SKU by its cumulative total
 
 | Grade | Running share of total value |
 |-------|------------------------------|
@@ -51,7 +51,7 @@ Grade  SKU Count
 ## Use your own data
 
 ```python
-from abc_analysis import grade_skus, grade_summary
+from sku_grading import grade_skus, grade_summary
 
 abc = grade_skus("my_file.xlsx", sku_col="Item", qty_col="Units", cost_col="Cost")
 print(abc)
@@ -71,5 +71,5 @@ If your data has a dominating SKU, remove it before using the function and treat
 ## Other limitations
 
 - Reads only the first sheet of the Excel file
-- Expects sales quantities of zero or more, so remove returns (negative quantities) first
-- The 80% and 95% limits are fixed in the code
+- Expects sales quantities of zero or more, so remove returns (negative quantities) first and treat separately
+- The 80% and 95% limits are fixed in the code, to change this, you can specify different ranges on line 54 (in the pd.cut stage)
